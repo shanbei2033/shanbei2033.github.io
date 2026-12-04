@@ -1,16 +1,16 @@
 {
-  "pageTitle": "shanbei2033 - SB33.tech Pages",
+  "pageTitle": "SB33 — 个人主页",
   "heading": {
-    "mainTitle": "SB33.tech Pages",
-    "subTitle": "Blogger"
+    "mainTitle": "SB33",
+    "subTitle": ""
   },
   "name": "shanbei2033",
   "displayName": "SB33",
-  "bio": "Vibe coding lover",
-  "url": "https://www.sb33.tech",
+  "bio": "",
+  "url": "https://milky.isroot.in/",
   "seo": {
-    "description": "shanbei2033 的个人主页 - Vibe coding lover | Blogger。分享技术博客、开源项目和编程心得。",
-    "keywords": "shanbei2033, SB33, 技术博客, 开源, Vibe Coding, 编程, 开发者",
+    "description": "SB33（shanbei2033）的个人主页，在这里找到我的博客、开源代码与社交账号。",
+    "keywords": "SB33, shanbei2033, 博客, GitHub, Vibe Coding",
     "author": "shanbei2033",
     "twitter": "@sea60988321"
   },
@@ -18,50 +18,26 @@
     "username": "shanbei2033",
     "showContributions": true
   },
-  "socials": [
-    {
-      "name": "X (Twitter)",
-      "icon": "x",
-      "url": "https://x.com/sea60988321",
-      "enabled": true
-    },
-    {
-      "name": "Telegram",
-      "icon": "telegram",
-      "url": "https://t.me/your_telegram_username",
-      "enabled": false
-    },
-    {
-      "name": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/shanbei2033",
-      "enabled": true
-    },
-    {
-      "name": "Email",
-      "icon": "email",
-      "url": "mailto:lhb363363@foxmail.com",
-      "enabled": true
-    },
-    {
-      "name": "Blog",
-      "icon": "blog",
-      "url": "https://blog.arctus.tech",
-      "enabled": true
-    }
-  ],
+  "site": {
+    "startDate": "2026-02-08"
+  },
   "hitokoto": {
     "enabled": true,
     "customQuotes": []
   },
-  "site": {
-    "startDate": "2026-02-08"
-  },
+  "socials": [
+    { "name": "博客", "icon": "blog", "url": "https://blog.arctus.tech/", "enabled": true },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/shanbei2033", "enabled": true },
+    { "name": "X", "icon": "x", "url": "https://x.com/sea60988321", "enabled": true },
+    { "name": "邮箱", "icon": "email", "url": "mailto:lhb363363@foxmail.com", "enabled": true },
+    { "name": "Telegram", "icon": "telegram", "url": "", "enabled": false }
+  ],
   "theme": {
     "mode": "dark",
-    "primaryColor": "#6366f1",
-    "backgroundColor": "#0f0f0f",
-    "cardBackground": "#1a1a1a",
-    "textColor": "#ffffff"
+    "primaryColor": "#8CBFFF",
+    "backgroundColor": "#0B0E13",
+    "textColor": "#F2F4F7",
+    "secondaryColor": "#A2ACBA",
+    "borderColor": "#242B36"
   }
 }

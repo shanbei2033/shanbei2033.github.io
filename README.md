@@ -1,238 +1,68 @@
-# Simpages
+# SB33 · Simpages
 
-一个简洁、美观、高度可配置的个人主页模板，纯前端实现，无需后端支持。
+SB33 的个人名片主页。深色、简洁、零依赖，提供博客、GitHub、X 和邮箱入口、真实的 GitHub 贡献图、一言和本站运行时间。
 
-## ✨ 特性
+线上地址：[milky.isroot.in](https://milky.isroot.in/)。[English](README_en.md)
 
-- 🎨 **精美设计** - 深色主题 + Unsplash 随机风景背景
-- 📱 **完美适配** - 响应式布局，支持桌面和移动端
-- ⚡ **骨架屏加载** - 提升首屏体验，流畅过渡
-- 🖼️ **背景管理** - 支持锁定/切换壁纸，移动端手势操作
-- ✍️ **语录展示** - 打字机效果展示励志名言
-- 📊 **GitHub 贡献图** - 自动展示 GitHub 活跃情况
-- 🔧 **完全可配置** - 只需修改 `config.json` 即可自定义
-- 🚀 **零依赖** - 纯 HTML/CSS/JavaScript，无需构建工具
+## 本地预览
 
-## 🚀 快速开始
+在仓库根目录运行：
 
-### 1. Fork 项目
-
-点击 GitHub 右上角的 **"Fork"** 按钮。
-
-### 2. 修改配置
-
-1. 复制 `config.example.json` 为 `config.json`
-2. 编辑 `config.json`，修改以下内容：
-
-```json
-{
-  "pageTitle": "你的名字 - 个人主页",
-  "heading": {
-    "mainTitle": "Welcome",
-    "subTitle": "你好，我是 XXX"
-  },
-  "name": "your_username",
-  "displayName": "Your Name",
-  "bio": "Developer | Dreamer",
-  "url": "https://yourdomain.com",
-  "github": {
-    "username": "your_github_username",
-    "showContributions": true
-  },
-  "socials": [
-    {
-      "name": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/your_username",
-      "enabled": true
-    }
-  ]
-}
+```powershell
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
-### 3. 部署到 GitHub Pages
+打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。无需安装 npm 包或运行构建命令。直接打开 `index.html` 也能使用内置默认配置，但读取 `config.json` 需要 HTTP 服务。
 
-1. 进入仓库 **Settings** → **Pages**
-2. **Source** 选择 "Deploy from a branch"
-3. **Branch** 选择 "main"，文件夹选择 "/ (root)"
-4. 点击 **Save**，等待几分钟后即可访问
+## 配置
 
-### 4. 自定义域名（可选）
+编辑根目录的 `config.json`：
 
-1. 修改 `CNAME` 文件内容为你的域名
-2. 在域名 DNS 中添加 CNAME 记录指向 `yourusername.github.io`
+| 字段 | 用途 |
+| --- | --- |
+| `pageTitle` | 浏览器标题、Open Graph 和 Twitter 分享标题 |
+| `heading.mainTitle` | 页面大标题，当前为 SB33 |
+| `heading.subTitle`、`bio` | 用间隔点连接的简介，可设为空字符串 |
+| `name`、`displayName` | 账号和公开名称 |
+| `url` | 正式网址，同时更新 canonical、分享地址、结构化数据和页脚 |
+| `seo` | 描述、关键词、作者和 X 账号 |
+| `socials` | 按配置顺序显示的链接；`enabled: false` 隐藏该项 |
+| `github.username` | 贡献图对应的 GitHub 用户 |
+| `github.showContributions` | 设为 `false` 时隐藏整个贡献区域，且不请求图表 |
+| `hitokoto.enabled` | 是否显示一言；关闭时不读取 `quotes.json` |
+| `hitokoto.customQuotes` | 与本地语录库合并的自定义一言，每项使用 `content` 和 `author` |
+| `site.startDate` | 运行时间起点，当前为 `2026-02-08`；空字符串可隐藏计时 |
+| `theme` | 深色主题的重点、背景、文字、次文字和分隔线颜色，使用三位或六位十六进制颜色 |
 
-## 📁 文件结构
+社交图标支持 `blog`、`github`、`x`、`email`、`telegram`、`youtube`、`instagram`、`linkedin`、`discord`、`website`；未知图标使用网站图标。链接支持 HTTP、HTTPS 和 `mailto:`。Telegram 默认关闭，填写自己的地址后再启用。
 
-```
-├── index.html              # 主页面
-├── styles.css              # 样式文件
-├── script.js               # JavaScript 逻辑
-├── config.json             # 配置文件（需修改）
-├── config.example.json     # 配置示例
-├── quotes.json             # 语录文件
-├── CNAME                   # 自定义域名配置
-└── README.md               # 本文件
-```
+姓名、简介、链接和元信息也预先写在 HTML 中，关闭 JavaScript 时仍可使用。修改个人资料时，同步更新 `index.html` 中的静态内容及 `script.js` 的 `DEFAULT_CONFIG`；测试会检查默认内容是否一致。更换域名还需要更新 `CNAME`、`robots.txt` 和 `sitemap.xml`。
 
-## 🔧 完整配置说明
+一言每次打开页面从 `quotes.json` 与自定义语录中随机选取一条。请求失败、超时或语录为空时保留可读的默认句子。运行时间沿用原站 `2026-02-08` 的日期解析方式（UTC 零点），每秒更新；也可以填写带时区的完整 ISO 日期。简介默认留空。旧 `theme.cardBackground` 和壁纸相关设置不再使用，旧 `title` 字段仍可作为缺少 `heading.mainTitle` 时的后备标题。
 
-### 页面标题
+## 加载与可访问性
 
-```json
-{
-  "pageTitle": "浏览器标签页标题"
-}
-```
+- 主要内容直接出现在 HTML 中，没有全屏骨架屏或强制等待。
+- 配置读取超过 4 秒或失败时，使用内置默认值。
+- 贡献图由 `ghchart.rshah.org` 提供，独立加载；错误或超过 8 秒会显示 GitHub 访问入口，不阻塞其他内容。无 JavaScript 时直接显示该入口。
+- 手机端链接为两列，贡献图保持可读尺寸并独立横向滚动，初始显示最近的一段。
+- 提供键盘焦点、44px 触控区域和减少动态效果支持。没有壁纸、粒子或循环动画；一言直接显示，计时不触发逐秒读屏播报。无 JavaScript 时显示默认一言及建站日期。
 
-### 首页标题
+## 检查
 
-```json
-{
-  "heading": {
-    "mainTitle": "首页大标题",
-    "subTitle": "副标题（显示在个人简介前）"
-  }
-}
+```powershell
+node --check script.js
+node --test tests/site.test.cjs
 ```
 
-### 个人简介
+测试覆盖静态内容与默认配置一致性、正式域名、结构化数据、配置失败、禁用链接、无效链接、贡献图状态、一言的禁用与失败回退，以及计时跨日边界。
 
-```json
-{
-  "bio": "Developer | Dreamer | Open Source Enthusiast"
-}
-```
+## 发布
 
-### GitHub 贡献图
+在 GitHub 仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，使用 `main` 分支和根目录。当前 `CNAME` 为 `milky.isroot.in`，无需增加构建流程。
 
-```json
-{
-  "github": {
-    "username": "GitHub用户名",
-    "showContributions": true
-  }
-}
-```
+`PRODUCT.md` 记录产品事实，`DESIGN.md` 和 `.impeccable/design.json` 记录设计规范，`.impeccable/surfaces/` 保存开发用页面约定；这些文件应提交。截图与检查过程放在已忽略的 `.impeccable/review/`，不提交。
 
-### 社交链接
+## License
 
-支持以下图标：
-- `x` - X (Twitter)
-- `github` - GitHub
-- `email` - Email
-- `blog` - 博客
-- `telegram` - Telegram
-- `youtube` - YouTube
-- `instagram` - Instagram
-- `linkedin` - LinkedIn
-- `discord` - Discord
-- `website` - 通用网站
-
-```json
-{
-  "socials": [
-    {
-      "name": "显示名称",
-      "icon": "github",
-      "url": "链接地址",
-      "enabled": true
-    }
-  ]
-}
-```
-
-### 一言语录
-
-```json
-{
-  "hitokoto": {
-    "enabled": true,
-    "customQuotes": [
-      {
-        "content": "语录内容",
-        "author": "作者名"
-      }
-    ]
-  }
-}
-```
-
-- `enabled`: `false` 隐藏一言区域
-- `customQuotes`: 自定义语录（优先显示）
-
-### 语录文件
-
-所有语录存储在 `quotes.json` 文件中：
-
-```json
-[
-  {
-    "content": "语录内容",
-    "author": "作者名"
-  }
-]
-```
-
-直接编辑此文件即可添加、删除或修改语录。
-
-### SEO 配置
-
-```json
-{
-  "seo": {
-    "description": "页面描述",
-    "keywords": "关键词1, 关键词2",
-    "author": "作者名",
-    "twitter": "@你的Twitter"
-  }
-}
-```
-
-### 主题色
-
-```json
-{
-  "theme": {
-    "primaryColor": "#6366f1"
-  }
-}
-```
-
-### 网站启动时间
-
-```json
-{
-  "site": {
-    "startDate": "2024-01-01"
-  }
-}
-```
-
-用于显示"本站已运行 X 天 X 小时 X 分 X 秒"。
-
-## 🖼️ 背景图片操作
-
-### 桌面端
-- 点击右上角锁定按钮：锁定/解锁当前背景
-
-### 移动端
-- **左右滑动**：切换背景图片
-- **双击**：刷新背景图片
-- **长按锁定按钮**：显示快捷菜单（锁定/刷新/复制链接）
-
-## 📝 完整配置示例
-
-参考 `config.example.json` 文件。
-
-## 🔧 本地开发
-
-直接打开 `index.html` 即可预览（使用默认配置）。
-
-## 📄 许可证
-
-MIT License - 可自由使用和修改。
-
----
-
-[English Version](./README_en.md)
+[MIT](LICENSE) · Copyright (c) 2026 shanbei2033

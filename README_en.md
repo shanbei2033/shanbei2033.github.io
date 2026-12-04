@@ -1,238 +1,50 @@
-# SB33 Tech Pages
+# SB33 · Simpages
 
-A clean, beautiful, and highly configurable personal homepage template built with pure frontend technologies. No backend required.
+A minimal dark personal homepage with links to the blog, GitHub, X and email, a real GitHub contribution chart, a random quote and site uptime. Static HTML, CSS and JavaScript; no build step or runtime dependencies.
 
-## ✨ Features
+Live: [milky.isroot.in](https://milky.isroot.in/). [中文](README.md)
 
-- 🎨 **Beautiful Design** - Dark theme with Unsplash random landscape backgrounds
-- 📱 **Fully Responsive** - Works perfectly on desktop and mobile devices
-- ⚡ **Skeleton Screen Loading** - Enhances first-screen experience with smooth transitions
-- 🖼️ **Background Management** - Support for locking/switching wallpapers with mobile gesture controls
-- ✍️ **Quote Display** - Typewriter effect for inspirational quotes
-- 📊 **GitHub Contributions** - Automatically displays your GitHub activity
-- 🔧 **Fully Configurable** - Customize everything by editing `config.json`
-- 🚀 **Zero Dependencies** - Pure HTML/CSS/JavaScript, no build tools needed
+## Preview
 
-## 🚀 Quick Start
-
-### 1. Fork the Project
-
-Click the **"Fork"** button in the top right corner of GitHub.
-
-### 2. Modify Configuration
-
-1. Copy `config.example.json` to `config.json`
-2. Edit `config.json` and modify the following:
-
-```json
-{
-  "pageTitle": "Your Name - Personal Homepage",
-  "heading": {
-    "mainTitle": "Welcome",
-    "subTitle": "Hi, I'm XXX"
-  },
-  "name": "your_username",
-  "displayName": "Your Name",
-  "bio": "Developer | Dreamer",
-  "url": "https://yourdomain.com",
-  "github": {
-    "username": "your_github_username",
-    "showContributions": true
-  },
-  "socials": [
-    {
-      "name": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/your_username",
-      "enabled": true
-    }
-  ]
-}
+```sh
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
-### 3. Deploy to GitHub Pages
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Opening `index.html` directly uses the built-in defaults; loading `config.json` requires HTTP.
 
-1. Go to **Settings** → **Pages** in your repository
-2. **Source**: Select "Deploy from a branch"
-3. **Branch**: Select "main", folder: "/ (root)"
-4. Click **Save**, wait a few minutes, then visit your site
+## Configure
 
-### 4. Custom Domain (Optional)
+Edit `config.json`. `heading.mainTitle` controls the heading; `heading.subTitle` and `bio` form the biography. `name` and `displayName` identify the owner. `pageTitle`, `seo` and `url` control metadata. `socials` defines link order, labels, icons, URLs and `enabled` flags. Use `github.username` for the chart and `github.showContributions: false` to hide it without making an image request.
 
-1. Edit the `CNAME` file with your domain name
-2. Add a CNAME record in your DNS pointing to `yourusername.github.io`
+Supported icons: `blog`, `github`, `x`, `email`, `telegram`, `youtube`, `instagram`, `linkedin`, `discord`, `website`. Unknown icons use the website icon. HTTP, HTTPS and mailto links are accepted. Telegram starts disabled; supply your own URL before enabling it.
 
-## 📁 File Structure
+The dark theme accepts three- or six-digit hex values in `primaryColor`, `backgroundColor`, `textColor`, `secondaryColor` and `borderColor`. There is no theme switch.
 
-```
-├── index.html              # Main page
-├── styles.css              # Stylesheet
-├── script.js               # JavaScript logic
-├── config.json             # Configuration (modify this)
-├── config.example.json     # Configuration example
-├── quotes.json             # Quotes file
-├── CNAME                   # Custom domain configuration
-└── README_en.md            # This file
-```
+The HTML includes a complete static profile and metadata for JavaScript-free visits. When changing identity or links, update the static content in `index.html` and `DEFAULT_CONFIG` in `script.js` as well; tests check consistency. Domain changes also require updating `CNAME`, `robots.txt` and `sitemap.xml`.
 
-## 🔧 Complete Configuration Guide
+The biography is empty by default. `hitokoto.enabled` controls the quote and its request; `hitokoto.customQuotes` accepts `content` and `author` entries, merged with `quotes.json`. One quote is selected per visit, with a readable fallback for a failed, timed-out or empty collection. `site.startDate` controls the live uptime; an empty string hides it. The original `2026-02-08` start date retains its UTC-midnight interpretation; explicit timezone offsets are also supported. Legacy wallpaper and `cardBackground` settings are no longer used. The legacy `title` field still works when `heading.mainTitle` is absent.
 
-### Page Title
+## Loading and accessibility
 
-```json
-{
-  "pageTitle": "Browser tab title"
-}
+The profile is visible immediately. Configuration failures and requests lasting more than four seconds fall back to built-in defaults. The independent `ghchart.rshah.org` image falls back to a GitHub link after an error or eight-second timeout. That link is also present without JavaScript.
+
+Small screens use two link columns and an independently scrollable chart, initially showing recent activity. Keyboard focus, 44px touch targets and reduced motion are supported. There are no full-page loading overlays, wallpaper requests, particles or looping animations. Quotes appear without a typing effect, and the counter does not announce every second to screen readers. With JavaScript disabled, a default quote and the site's start date remain visible.
+
+## Verify
+
+```sh
+node --check script.js
+node --test tests/site.test.cjs
 ```
 
-### Homepage Heading
+Tests cover static/default configuration parity, canonical URLs, structured data, configuration failure, disabled and invalid links, chart states, quote opt-out and recovery, and uptime date boundaries.
 
-```json
-{
-  "heading": {
-    "mainTitle": "Main title on homepage",
-    "subTitle": "Subtitle (displayed before bio)"
-  }
-}
-```
+## Deploy
 
-### Bio
+Use GitHub Pages **Deploy from a branch**, the `main` branch and repository root. Keep the current `CNAME` (`milky.isroot.in`). No new deployment workflow is required.
 
-```json
-{
-  "bio": "Developer | Dreamer | Open Source Enthusiast"
-}
-```
+Commit `PRODUCT.md`, `DESIGN.md`, `.impeccable/design.json` and `.impeccable/surfaces/`. Local screenshots and verification artifacts belong in the ignored `.impeccable/review/` directory.
 
-### GitHub Contributions
+## License
 
-```json
-{
-  "github": {
-    "username": "Your GitHub username",
-    "showContributions": true
-  }
-}
-```
-
-### Social Links
-
-Supported icons:
-- `x` - X (Twitter)
-- `github` - GitHub
-- `email` - Email
-- `blog` - Blog
-- `telegram` - Telegram
-- `youtube` - YouTube
-- `instagram` - Instagram
-- `linkedin` - LinkedIn
-- `discord` - Discord
-- `website` - Generic website
-
-```json
-{
-  "socials": [
-    {
-      "name": "Display name",
-      "icon": "github",
-      "url": "Link URL",
-      "enabled": true
-    }
-  ]
-}
-```
-
-### Quotes (Hitokoto)
-
-```json
-{
-  "hitokoto": {
-    "enabled": true,
-    "customQuotes": [
-      {
-        "content": "Quote content",
-        "author": "Author name"
-      }
-    ]
-  }
-}
-```
-
-- `enabled`: Set to `false` to hide the quotes section
-- `customQuotes`: Custom quotes (displayed with priority)
-
-### Quotes File
-
-All quotes are stored in `quotes.json`:
-
-```json
-[
-  {
-    "content": "Quote content",
-    "author": "Author name"
-  }
-]
-```
-
-Edit this file directly to add, remove, or modify quotes.
-
-### SEO Configuration
-
-```json
-{
-  "seo": {
-    "description": "Page description",
-    "keywords": "keyword1, keyword2",
-    "author": "Author name",
-    "twitter": "@yourTwitter"
-  }
-}
-```
-
-### Theme Color
-
-```json
-{
-  "theme": {
-    "primaryColor": "#6366f1"
-  }
-}
-```
-
-### Site Launch Date
-
-```json
-{
-  "site": {
-    "startDate": "2024-01-01"
-  }
-}
-```
-
-Used to display "This site has been running for X days X hours X minutes X seconds".
-
-## 🖼️ Background Image Controls
-
-### Desktop
-- Click the lock button in the top right: Lock/unlock current background
-
-### Mobile
-- **Swipe left/right**: Switch background image
-- **Double tap**: Refresh background image
-- **Long press lock button**: Show quick menu (lock/refresh/copy link)
-
-## 📝 Complete Configuration Example
-
-See `config.example.json` for a full example.
-
-## 🔧 Local Development
-
-Simply open `index.html` in your browser to preview (uses default configuration).
-
-## 📄 License
-
-MIT License - Free to use and modify.
-
----
-
-[中文版](./README.md)
+[MIT](LICENSE) · Copyright (c) 2026 shanbei2033

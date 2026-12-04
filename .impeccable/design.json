@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T11:44:09.050374Z",
+  "title": "Design System: SB33",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Graphite / 石墨",
+        "tonalRamp": [
+          "oklch(15.00% 0.00292 260.61)",
+          "oklch(26.43% 0.00642 260.61)",
+          "oklch(37.86% 0.00934 260.61)",
+          "oklch(49.29% 0.01168 260.61)",
+          "oklch(60.71% 0.01168 260.61)",
+          "oklch(72.14% 0.00934 260.61)",
+          "oklch(83.57% 0.00584 260.61)",
+          "oklch(95.00% 0.00175 260.61)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Soft White / 柔白",
+        "tonalRamp": [
+          "oklch(15.00% 0.00114 258.32)",
+          "oklch(26.43% 0.00250 258.32)",
+          "oklch(37.86% 0.00364 258.32)",
+          "oklch(49.29% 0.00454 258.32)",
+          "oklch(60.71% 0.00454 258.32)",
+          "oklch(72.14% 0.00364 258.32)",
+          "oklch(83.57% 0.00227 258.32)",
+          "oklch(95.00% 0.00068 258.32)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cool Gray / 冷灰",
+        "tonalRamp": [
+          "oklch(15.00% 0.00578 256.75)",
+          "oklch(26.43% 0.01272 256.75)",
+          "oklch(37.86% 0.01850 256.75)",
+          "oklch(49.29% 0.02313 256.75)",
+          "oklch(60.71% 0.02313 256.75)",
+          "oklch(72.14% 0.01850 256.75)",
+          "oklch(83.57% 0.01157 256.75)",
+          "oklch(95.00% 0.00347 256.75)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cool Blue / 冷蓝",
+        "tonalRamp": [
+          "oklch(15.00% 0.02659 254.52)",
+          "oklch(26.43% 0.05849 254.52)",
+          "oklch(37.86% 0.08508 254.52)",
+          "oklch(49.29% 0.10635 254.52)",
+          "oklch(60.71% 0.10635 254.52)",
+          "oklch(72.14% 0.08508 254.52)",
+          "oklch(83.57% 0.05318 254.52)",
+          "oklch(95.00% 0.01595 254.52)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Quiet Border / 暗灰分隔",
+        "tonalRamp": [
+          "oklch(15.00% 0.00564 259.36)",
+          "oklch(26.43% 0.01240 259.36)",
+          "oklch(37.86% 0.01804 259.36)",
+          "oklch(49.29% 0.02255 259.36)",
+          "oklch(60.71% 0.02255 259.36)",
+          "oklch(72.14% 0.01804 259.36)",
+          "oklch(83.57% 0.01127 259.36)",
+          "oklch(95.00% 0.00338 259.36)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / 姓名",
+        "purpose": "系统无衬线姓名；用户明确选择的字体方向。"
+      },
+      "display-mobile": {
+        "displayName": "Display mobile / 窄屏姓名",
+        "purpose": "最大 600px 时的姓名字级。"
+      },
+      "body": {
+        "displayName": "Body / 基础文字",
+        "purpose": "全局默认文字。"
+      },
+      "bio": {
+        "displayName": "Bio / 简介",
+        "purpose": "宽屏个人简介，最大 48ch。"
+      },
+      "bio-mobile": {
+        "displayName": "Bio mobile / 窄屏简介",
+        "purpose": "最大 600px 时的简介。"
+      },
+      "handle": {
+        "displayName": "Handle / 账号",
+        "purpose": "等宽账号标识。"
+      },
+      "handle-mobile": {
+        "displayName": "Handle mobile / 窄屏账号",
+        "purpose": "最大 600px 时的等宽账号。"
+      },
+      "label": {
+        "displayName": "Label / 社交入口",
+        "purpose": "SVG 图标旁的可读目的地文字。"
+      },
+      "title": {
+        "displayName": "Title / 贡献区标题",
+        "purpose": "低调的贡献区标题。"
+      },
+      "supporting": {
+        "displayName": "Supporting / 状态",
+        "purpose": "查看主页、贡献状态与备用入口。"
+      },
+      "caption": {
+        "displayName": "Caption / 辅助小字",
+        "purpose": "横向滚动提示和站点域名。"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "内容列入场的结束减速。"
+      },
+      {
+        "name": "duration-feedback",
+        "value": "180ms",
+        "purpose": "链接颜色与下划线颜色反馈；默认 ease 缓动。"
+      },
+      {
+        "name": "arrive",
+        "value": "650ms; opacity 0.8 → 1; translateY(8px) → translateY(0)",
+        "purpose": "一次、始终可见的内容列入场；减少动态效果偏好下停用。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "social-grid",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Identity / 身份",
+      "kind": "custom",
+      "refersTo": "identity",
+      "description": "当前姓名与等宽账号，简介默认不显示。",
+      "html": "<header class=\"ds-identity\"><h1>SB33</h1><p class=\"ds-handle\">@shanbei2033</p></header>",
+      "css": ".ds-identity { color: var(--color-text); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; text-align: center; } .ds-identity h1 { margin: 0; font-size: 80px; font-weight: 650; line-height: 1.06; letter-spacing: -0.04em; overflow-wrap: anywhere; text-wrap: balance; } .ds-handle { margin: 14px 0 0; color: var(--color-muted); font-family: var(--font-mono); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; } .ds-bio { margin: 26px auto 0; max-width: 48ch; color: var(--color-muted); font-size: 18px; line-height: 1.7; text-wrap: balance; overflow-wrap: anywhere; } .ds-bio-divider { margin: 0 6px; color: var(--color-accent); } @media (max-width: 600px) { .ds-identity h1 { font-size: 56px; } .ds-handle { margin-top: 12px; font-size: 13px; } .ds-bio { margin-top: 24px; font-size: 16px; } }"
+    },
+    {
+      "name": "Social Navigation / 社交入口",
+      "kind": "nav",
+      "refersTo": "social-link",
+      "description": "实际四个社交入口；SVG 路径来自页面图标，保留悬停、按下、焦点及两列窄屏状态。",
+      "html": "<nav class=\"ds-socials\" aria-label=\"博客与联系方式\"><a class=\"ds-social-link\" href=\"https://blog.arctus.tech/\" target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Zm0 13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h5\"/></svg><span>博客</span></a><a class=\"ds-social-link\" href=\"https://github.com/shanbei2033\" target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" stroke=\"none\" d=\"M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.543 0-.267-.01-.974-.015-1.912-3.13.68-3.79-1.51-3.79-1.51-.512-1.3-1.25-1.646-1.25-1.646-1.022-.7.078-.686.078-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.28.937.103-.728.393-1.225.714-1.507-2.499-.284-5.126-1.25-5.126-5.56 0-1.228.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .944-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.182c.957.004 1.92.13 2.82.38 2.15-1.456 3.092-1.154 3.092-1.154.615 1.55.228 2.695.112 2.98.722.787 1.157 1.792 1.157 3.02 0 4.322-2.631 5.273-5.138 5.55.404.35.764 1.042.764 2.1 0 1.516-.014 2.738-.014 3.11 0 .302.202.653.774.542A11.252 11.252 0 0 0 12 .75Z\"/></svg><span>GitHub</span></a><a class=\"ds-social-link\" href=\"https://x.com/sea60988321\" target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" stroke=\"none\" d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/></svg><span>X</span></a><a class=\"ds-social-link\" href=\"mailto:lhb363363@foxmail.com\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 6 9 7 9-7\"/></svg><span>邮箱</span></a></nav>",
+      "css": ".ds-socials { color: var(--color-text); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; } .ds-socials a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color var(--duration-feedback), text-decoration-color var(--duration-feedback); touch-action: manipulation; } .ds-socials a:hover, .ds-socials a:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; } .ds-socials a:active { color: var(--color-accent); } .ds-socials :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 2px; } @media (prefers-reduced-motion: reduce) { .ds-socials a { transition: none; } } .ds-icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-socials { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 32px; margin: 30px auto 0; } .ds-social-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; min-height: 44px; max-width: 100%; padding: 8px 2px; font-size: 15px; font-weight: 500; } .ds-social-link span { overflow-wrap: anywhere; } @media (max-width: 600px) { .ds-socials { column-gap: 24px; } } @media (max-width: 480px) { .ds-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; max-width: 256px; margin-top: 26px; } .ds-social-link { justify-content: flex-start; padding: 8px 12px; } }"
+    },
+    {
+      "name": "Quote / 一言",
+      "kind": "custom",
+      "refersTo": "quote",
+      "description": "本地语录的静态默认内容；实际页面每次访问随机选择，读取失败时保留默认句子。",
+      "html": "<figure class=\"ds-quote\" aria-label=\"一言\"><blockquote><p>Stay hungry, stay foolish.</p></blockquote><figcaption>— Steve Jobs</figcaption></figure>",
+      "css": ".ds-quote { max-width: 54ch; margin: 24px auto 0; color: var(--color-muted); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.7; text-align: center; overflow-wrap: anywhere; text-wrap: pretty; } .ds-quote blockquote, .ds-quote p { margin: 0; } .ds-quote figcaption { margin-top: 8px; font-size: 12px; } @media (max-width: 600px) { .ds-quote { font-size: 15px; } }"
+    },
+    {
+      "name": "Contribution Strip / 贡献记录",
+      "kind": "custom",
+      "refersTo": "contributions-heading",
+      "description": "真实贡献图加载成功时的静态快照，保留原尺寸、滤镜和独立横向滚动；主页面脚本按溢出调整焦点、提示与滚动位置。",
+      "html": "<section class=\"ds-contributions\" aria-label=\"GitHub 贡献\"><div class=\"ds-contributions-heading\"><h2 >GitHub 贡献</h2><a class=\"ds-profile-link\" href=\"https://github.com/shanbei2033\" target=\"_blank\" rel=\"noopener noreferrer\"><span>查看主页</span><svg class=\"ds-icon ds-icon-small\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div><div class=\"ds-chart-frame\"><div class=\"ds-chart-scroll\" role=\"region\" aria-label=\"GitHub 贡献图，可左右滚动查看\" tabindex=\"0\"><img class=\"ds-chart-image\" src=\"https://ghchart.rshah.org/shanbei2033\" width=\"663\" height=\"104\" decoding=\"async\" alt=\"shanbei2033 的 GitHub 贡献记录\"></div></div></section>",
+      "css": ".ds-contributions { color: var(--color-text); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; } .ds-contributions a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color var(--duration-feedback), text-decoration-color var(--duration-feedback); touch-action: manipulation; } .ds-contributions a:hover, .ds-contributions a:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; } .ds-contributions a:active { color: var(--color-accent); } .ds-contributions :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 2px; } @media (prefers-reduced-motion: reduce) { .ds-contributions a { transition: none; } } .ds-icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-icon-small { width: 16px; height: 16px; } .ds-contributions { margin-top: 40px; border-top: 1px solid var(--color-border); padding-top: 17px; text-align: left; } .ds-contributions-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 16px; } .ds-contributions-heading h2 { margin: 0; color: var(--color-muted); font-size: 13px; font-weight: 500; line-height: 1.6; } .ds-profile-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--color-muted); font-size: 13px; } .ds-chart-frame { display: grid; align-items: center; min-height: 128px; padding: 8px 0; } .ds-chart-scroll { min-width: 0; max-width: 100%; padding: 4px 0 8px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; } .ds-chart-scroll::-webkit-scrollbar { height: 4px; } .ds-chart-scroll::-webkit-scrollbar-track { background: transparent; } .ds-chart-scroll::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; } .ds-chart-image { display: block; width: 663px; height: 104px; margin: 0 auto; filter: grayscale(1) invert(1) brightness(1.6) contrast(0.8); } @media (max-width: 600px) { .ds-contributions { margin-top: 40px; } }"
+    },
+    {
+      "name": "Contribution Status / 贡献备用入口",
+      "kind": "custom",
+      "refersTo": "contribution-status",
+      "description": "HTML 中真实存在的无脚本初始状态；加载与错误文案由主页面脚本切换。",
+      "html": "<div class=\"ds-chart-status\" role=\"status\" aria-live=\"polite\"><p>在 GitHub 上查看贡献记录</p><a href=\"https://github.com/shanbei2033\" target=\"_blank\" rel=\"noopener noreferrer\">前往 GitHub <svg class=\"ds-icon ds-icon-small\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div>",
+      "css": ".ds-chart-status { color: var(--color-text); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; } .ds-chart-status a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color var(--duration-feedback), text-decoration-color var(--duration-feedback); touch-action: manipulation; } .ds-chart-status a:hover, .ds-chart-status a:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; } .ds-chart-status a:active { color: var(--color-accent); } .ds-chart-status :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 2px; } @media (prefers-reduced-motion: reduce) { .ds-chart-status a { transition: none; } } .ds-icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-icon-small { width: 16px; height: 16px; } .ds-chart-status { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; column-gap: 12px; min-height: 104px; color: var(--color-muted); text-align: center; font-size: 13px; } .ds-chart-status p { margin: 0; } .ds-chart-status a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--color-accent); }"
+    },
+    {
+      "name": "Site Footer / 域名落款",
+      "kind": "custom",
+      "refersTo": "footer-link",
+      "description": "域名和运行时间的静态预览；实际页面每秒更新，无 JavaScript 时显示建站日期。",
+      "html": "<footer class=\"ds-footer\"><a href=\"https://milky.isroot.in/\">milky.isroot.in</a><p class=\"ds-runtime\"><span>本站始于</span><time datetime=\"2026-02-08\">2026.02.08</time></p></footer>",
+      "css": ".ds-footer { color: var(--color-text); background: var(--color-bg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; text-align: center; } .ds-footer a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color var(--duration-feedback), text-decoration-color var(--duration-feedback); touch-action: manipulation; } .ds-footer a:hover, .ds-footer a:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; } .ds-footer a:active { color: var(--color-accent); } .ds-footer :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 2px; } @media (prefers-reduced-motion: reduce) { .ds-footer a { transition: none; } } .ds-footer { margin-top: 24px; } .ds-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted); font-size: 12px; letter-spacing: 0.02em; overflow-wrap: anywhere; } .ds-footer a:hover { color: var(--color-accent); } @media (max-width: 600px) { .ds-footer { margin-top: 28px; } } .ds-runtime { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin: 4px 0 0; color: var(--color-muted); font-size: 12px; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Classic digital calling card / 经典数字名片",
+    "overview": "这一套视觉以克制、清晰和熟悉感建立身份。石墨色纯底承托醒目的白色姓名，次要文字收敛到冷灰，冷蓝只负责少量强调与操作反馈。界面用字级和留白形成层次，不依赖装饰画面。\n\n系统无衬线是用户明确选定的字体方向；账号使用等宽字，形成简洁的识别对照。链接以文字和小型 SVG 图标直接表达目的地，贡献记录保持真实内容和低调的视觉权重。平面、安静、可直接访问是这一系统的持续约束。",
+    "keyCharacteristics": [
+      "石墨纯底、白色身份、冷灰辅助信息与冷蓝反馈。",
+      "系统无衬线与等宽账号搭配，居中单列，少量细分隔线。",
+      "无阴影、玻璃、装饰卡片、渐变或壁纸。",
+      "链接有清晰文本、键盘焦点和足够的触控高度。",
+      "一次轻微入场动画；减少动态效果偏好下保持静止。"
+    ],
+    "rules": [
+      {
+        "name": "The Single Accent Rule",
+        "body": "冷蓝只表达少量强调和操作反馈，不扩展成大面积填充或独立装饰层。",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Identity Rule",
+        "body": "姓名、账号和简介允许长文本换行；可读身份不截断成省略号，主要链接保留文字标签。",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "内容直接落在同一纯色背景上；保持留白与细线形成的秩序，不添加装饰性容器或投影。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 保持石墨纯底、白色主要信息、冷灰辅助信息与少量冷蓝反馈的分工。",
+      "**Do** 沿用用户选定的系统无衬线，账号采用等宽字；用真实身份与可读链接文字组织内容。",
+      "**Do** 保留清晰的键盘焦点、至少 44px 的链接触控高度和减少动态效果支持。",
+      "**Do** 让长文本自然换行，让贡献图在自己的区域滚动，并保留加载失败后的直接入口。"
+    ],
+    "donts": [
+      "**Don't** 添加壁纸、渐变、玻璃、投影、装饰卡片或彩色图标底块。",
+      "**Don't** 把小面积冷蓝强调扩展成大色块，或让辅助信息压过身份与主要入口。",
+      "**Don't** 用无文字图标替代社交链接，或将真实贡献记录缩小到难以阅读。",
+      "**Don't** 让入场效果先隐藏主要内容，或在减少动态效果偏好下继续播放动画。"
+    ]
+  }
+}

@@ -3,108 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="shanbei2033 的个人主页 - Vibe coding lover | Blogger。分享技术博客、开源项目和编程心得。">
-    <meta name="keywords" content="shanbei2033, SB33, 技术博客, 开源, Vibe Coding, 编程, 开发者">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0B0E13">
+    <meta name="description" content="SB33（shanbei2033）的个人主页，在这里找到我的博客、开源代码与社交账号。">
+    <meta name="keywords" content="SB33, shanbei2033, 博客, GitHub, Vibe Coding">
     <meta name="author" content="shanbei2033">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.sb33.tech">
-    
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://milky.isroot.in/">
     <meta property="og:type" content="profile">
-    <meta property="og:url" content="https://www.sb33.tech">
-    <meta property="og:title" content="shanbei2033 - SB33.tech Pages">
-    <meta property="og:description" content="Vibe coding lover | Blogger - 技术博客与开源项目">
-    <meta property="og:site_name" content="SB33.tech Pages">
+    <meta property="og:url" content="https://milky.isroot.in/">
+    <meta property="og:title" content="SB33 — 个人主页">
+    <meta property="og:description" content="SB33（shanbei2033）的个人主页，在这里找到我的博客、开源代码与社交账号。">
+    <meta property="og:site_name" content="SB33">
     <meta property="profile:username" content="shanbei2033">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary">
-    <meta property="twitter:url" content="https://www.sb33.tech">
-    <meta property="twitter:title" content="shanbei2033 - SB33.tech Pages">
-    <meta property="twitter:description" content="Vibe coding lover | Blogger - 技术博客与开源项目">
-    <meta property="twitter:creator" content="@sea60988321">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    
-    <title id="page-title">shanbei2033 - SB33.tech Pages</title>
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://milky.isroot.in/">
+    <meta name="twitter:title" content="SB33 — 个人主页">
+    <meta name="twitter:description" content="SB33（shanbei2033）的个人主页，在这里找到我的博客、开源代码与社交账号。">
+    <meta name="twitter:creator" content="@sea60988321">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>SB33 — 个人主页</title>
     <link rel="stylesheet" href="styles.css">
-    
-    <!-- Schema.org Structured Data -->
-    <script id="schema-data" type="application/ld+json"></script>
+    <script src="script.js" defer></script>
+    <script id="schema-data" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "shanbei2033",
+      "alternateName": "SB33",
+      "url": "https://milky.isroot.in/",
+      "description": "SB33（shanbei2033）的个人主页，在这里找到我的博客、开源代码与社交账号。",
+      "sameAs": [
+        "https://blog.arctus.tech/",
+        "https://github.com/shanbei2033",
+        "https://x.com/sea60988321"
+      ]
+    }
+    </script>
 </head>
 <body>
-    <!-- 骨架屏 - 页面加载时显示 -->
-    <div id="skeleton-screen" class="skeleton-container">
-        <div class="skeleton-header">
-            <div class="skeleton-title"></div>
-            <div class="skeleton-bio"></div>
-            <div class="skeleton-quote"></div>
-            <div class="skeleton-author"></div>
-        </div>
-        <div class="skeleton-socials">
-            <div class="skeleton-social-item"></div>
-            <div class="skeleton-social-item"></div>
-            <div class="skeleton-social-item"></div>
-            <div class="skeleton-social-item"></div>
-        </div>
-        <div class="skeleton-contributions">
-            <div class="skeleton-contributions-header"></div>
-            <div class="skeleton-contributions-body"></div>
-        </div>
-        <div class="skeleton-footer"></div>
-    </div>
-    
-    <div class="bg-overlay"></div>
-    
-    <button id="bg-lock" class="bg-lock" aria-label="锁定背景">
-        <svg id="unlock-icon" class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
-        </svg>
-        <svg id="lock-icon" class="lock-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-    </button>
-    
-    <div class="container">
-        <header>
-            <h1 id="main-title">SB33.tech Pages</h1>
-            <p id="user-bio">Blogger | Vibe coding lover </p>
-            <div class="hitokoto-wrapper">
-                <p id="hitokoto-text">Loading...</p>
-                <p id="hitokoto-from"></p>
-            </div>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <symbol id="icon-blog" viewBox="0 0 24 24">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Zm0 13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h5"/>
+            </symbol>
+            <symbol id="icon-github" viewBox="0 0 24 24">
+                <path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.543 0-.267-.01-.974-.015-1.912-3.13.68-3.79-1.51-3.79-1.51-.512-1.3-1.25-1.646-1.25-1.646-1.022-.7.078-.686.078-.686 1.13.08 1.725 1.16 1.725 1.16 1.005 1.723 2.637 1.225 3.28.937.103-.728.393-1.225.714-1.507-2.499-.284-5.126-1.25-5.126-5.56 0-1.228.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .944-.302 3.094 1.154A10.79 10.79 0 0 1 12 6.182c.957.004 1.92.13 2.82.38 2.15-1.456 3.092-1.154 3.092-1.154.615 1.55.228 2.695.112 2.98.722.787 1.157 1.792 1.157 3.02 0 4.322-2.631 5.273-5.138 5.55.404.35.764 1.042.764 2.1 0 1.516-.014 2.738-.014 3.11 0 .302.202.653.774.542A11.252 11.252 0 0 0 12 .75Z"/>
+            </symbol>
+            <symbol id="icon-x" viewBox="0 0 24 24">
+                <path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </symbol>
+            <symbol id="icon-email" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 6 9 7 9-7"/>
+            </symbol>
+            <symbol id="icon-arrow" viewBox="0 0 24 24">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </symbol>
+            <symbol id="icon-website" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                <path d="M3 12h18"/>
+            </symbol>
+            <symbol id="icon-telegram" viewBox="0 0 24 24">
+                <path d="m3 10 18-7-4 18-6-6-4 4v-7ZM7 12l14-9M11 15 21 3"/>
+            </symbol>
+            <symbol id="icon-youtube" viewBox="0 0 24 24">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"/>
+                <path d="m10 9 5 3-5 3Z"/>
+            </symbol>
+            <symbol id="icon-instagram" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>
+            </symbol>
+            <symbol id="icon-linkedin" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M7 10v7M7 7h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4"/>
+            </symbol>
+            <symbol id="icon-discord" viewBox="0 0 24 24">
+                <path d="M8 5 5 6 2 17l5 2 1-2m8-12 3 1 3 11-5 2-1-2M6 8c4-2 8-2 12 0M6 16c4 2 8 2 12 0"/>
+                <circle cx="8.5" cy="12" r="1"/><circle cx="15.5" cy="12" r="1"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <main class="profile" id="main-content">
+        <header class="identity">
+            <h1 id="main-title">SB33</h1>
+            <p class="handle" id="user-handle">@shanbei2033</p>
+            <p class="bio" id="user-bio" hidden></p>
         </header>
 
-        <section class="socials-section">
-            <div class="socials-grid" id="socials-container">
-                <!-- 社交链接将通过JavaScript动态生成 -->
-            </div>
-        </section>
-
-        <section class="contributions-section">
-            <a href="https://github.com/shanbei2033" target="_blank" rel="noopener noreferrer" class="contributions-link">
-                <div class="contributions-container">
-                    <div class="contributions-header">
-                        <span class="contributions-username">shanbei2033</span>
-                    </div>
-                    <div class="contributions-loading" id="contributions-loading">
-                        <div class="contributions-spinner"></div>
-                        <span class="contributions-loading-text">加载贡献图中...</span>
-                    </div>
-                    <img id="github-contributions" class="contributions-image" alt="GitHub Contributions" style="display: none;" />
-                </div>
+        <nav class="socials" id="socials-container" aria-label="博客与联系方式">
+            <a class="social-link" href="https://blog.arctus.tech/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-blog"/></svg><span>博客</span>
             </a>
+            <a class="social-link" href="https://github.com/shanbei2033" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span>GitHub</span>
+            </a>
+            <a class="social-link" href="https://x.com/sea60988321" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg><span>X</span>
+            </a>
+            <a class="social-link" href="mailto:lhb363363@foxmail.com">
+                <svg class="icon" aria-hidden="true"><use href="#icon-email"/></svg><span>邮箱</span>
+            </a>
+        </nav>
+
+        <figure class="quote" id="hitokoto" aria-label="一言">
+            <blockquote><p id="hitokoto-text">Stay hungry, stay foolish.</p></blockquote>
+            <figcaption id="hitokoto-from">— Steve Jobs</figcaption>
+        </figure>
+
+        <section class="contributions" id="contributions" aria-labelledby="contributions-title">
+            <div class="contributions-heading">
+                <h2 id="contributions-title">GitHub 贡献</h2>
+                <a class="profile-link" data-github-link href="https://github.com/shanbei2033" target="_blank" rel="noopener noreferrer">
+                    <span>查看主页</span><svg class="icon icon-small" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+            </div>
+            <div class="chart-frame">
+                <div class="chart-status" id="chart-status" role="status" aria-live="polite">
+                    <p id="chart-status-text">在 GitHub 上查看贡献记录</p>
+                    <a id="chart-fallback" data-github-link href="https://github.com/shanbei2033" target="_blank" rel="noopener noreferrer">前往 GitHub <svg class="icon icon-small" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                </div>
+                <div class="chart-scroll" id="chart-scroll" role="region" aria-label="GitHub 贡献图，可左右滚动查看" tabindex="0" hidden>
+                </div>
+            </div>
+            <p class="chart-hint" id="chart-hint" hidden>左右滑动查看完整记录</p>
         </section>
 
-        <footer>
-            <div id="runtime-display"></div>
+        <footer class="footer">
+            <a id="site-link" href="https://milky.isroot.in/">milky.isroot.in</a>
+            <p class="runtime" id="runtime-display">
+                <span id="runtime-label">本站始于</span>
+                <span class="runtime-value" id="runtime-value"><time datetime="2026-02-08">2026.02.08</time></span>
+            </p>
         </footer>
-    </div>
-
-    <script src="script.js"></script>
+    </main>
 </body>
 </html>
