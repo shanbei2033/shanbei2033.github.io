@@ -105,7 +105,7 @@
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
         try {
-            const response = await fetcher('config.json', { signal: controller.signal });
+            const response = await fetcher('config.json?v=milky33-1', { signal: controller.signal, cache: 'no-cache' });
             if (!response.ok) throw new Error(`Configuration HTTP ${response.status}`);
             const config = await response.json();
             if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Invalid configuration');
