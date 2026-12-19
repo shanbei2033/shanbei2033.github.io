@@ -3,7 +3,7 @@
 
     const DEFAULT_CONFIG = {
         pageTitle: 'SB33 — 个人主页',
-        heading: { mainTitle: 'SB33', subTitle: '' },
+        heading: { mainTitle: 'MILKY33', subTitle: '' },
         name: 'shanbei2033',
         displayName: 'SB33',
         bio: '',

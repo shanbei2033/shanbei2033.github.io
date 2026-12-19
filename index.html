@@ -25,6 +25,7 @@
     <title>SB33 — 个人主页</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="wave.js" defer></script>
     <script id="schema-data" type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -42,6 +43,7 @@
     </script>
 </head>
 <body>
+    <canvas id="data-tide" class="data-tide" aria-hidden="true"></canvas>
     <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
             <symbol id="icon-blog" viewBox="0 0 24 24">
@@ -89,7 +91,7 @@
 
     <main class="profile" id="main-content">
         <header class="identity">
-            <h1 id="main-title">SB33</h1>
+            <h1 id="main-title">MILKY33</h1>
             <p class="handle" id="user-handle">@shanbei2033</p>
             <p class="bio" id="user-bio" hidden></p>
         </header>
@@ -132,13 +134,13 @@
             <p class="chart-hint" id="chart-hint" hidden>左右滑动查看完整记录</p>
         </section>
 
-        <footer class="footer">
+    </main>
+    <footer class="footer">
             <a id="site-link" href="https://milky.isroot.in/">milky.isroot.in</a>
             <p class="runtime" id="runtime-display">
                 <span id="runtime-label">本站始于</span>
                 <span class="runtime-value" id="runtime-value"><time datetime="2026-02-08">2026.02.08</time></span>
             </p>
-        </footer>
-    </main>
+    </footer>
 </body>
 </html>
