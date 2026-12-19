@@ -10,11 +10,8 @@
     const forced = window.matchMedia('(forced-colors: active)');
     let width = 0, height = 0, xp = 0, yp = 0, side = 0, bottom = 0, left = 0;
     let ceiling = 0, bars = [], raf = 0, ms = 0, last = 0, tick = 50;
-    const control = document.getElementById('meter-motion');
-    // The visitor's choice lasts only for this document, not for the OS or another tab.
-    let choice = null;
-    const wantsMotion = () => choice === null ? !motion.matches : choice;
-    const canRun = () => wantsMotion() && !document.hidden && !forced.matches;
+    let isInView = true;
+    const canRun = () => isInView && !document.hidden && !forced.matches;
     const choose = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
     const maxLevel = (n) => Math.min(n, ceiling);
     const still = (i) => 2 + ((i * 7919 ^ i * i * 163) >>> 0) % Math.max(1, ceiling - 2);
@@ -39,13 +36,18 @@
         left = Math.round((width - (count - 1) * xp - side) / 2);
         bottom = height - side - 2;
         ceiling = Math.max(3, Math.min(22, Math.round((height / yp) * .30)));
-        tick = mobile ? 56 : 42;
-        bars = Array.from({ length: count }, (_, i) => ({
-            level: bars[i] ? maxLevel(bars[i].level) : (wantsMotion() ? target() : maxLevel(still(i))),
-            to: target(),
-            nextTarget: ms + choose(20, 830),
-            nextStep: ms + choose(15, 160)
-        }));
+
+        const gentle = motion.matches;
+        tick = gentle ? 190 : (mobile ? 56 : 42);
+        bars = Array.from({ length: count }, (_, i) => {
+            const level = bars[i] ? maxLevel(bars[i].level) : (gentle ? maxLevel(still(i)) : target());
+            const center = maxLevel((gentle && bars[i] ? (bars[i].center ?? bars[i].level) : level));
+            return {
+                level, center, to: gentle ? level : target(),
+                nextTarget: ms + (gentle ? choose(90, 1150) : choose(20, 830)),
+                nextStep: ms + choose(15, 160)
+            };
+        });
         paint();
     }
 
@@ -65,19 +67,23 @@
     function frame(now) {
         raf = 0;
         if (!canRun()) return;
+        const gentle = motion.matches;
         if (!last || now - last >= tick - 1) {
-            if (last) ms += Math.min(now - last, 105);
+            if (last) ms += Math.min(now - last, gentle ? 225 : 105);
             last = now;
             for (const bar of bars) {
                 if (ms >= bar.nextTarget) {
-                    bar.to = target();
-                    bar.nextTarget = ms + choose(220, 1050);
-                    bar.nextStep = ms + choose(0, 100);
+                    // Reduced motion is still automatic: slow independent one-step movement,
+                    // bounded to one square on either side of each column's resting height.
+                    bar.to = gentle ? choose(Math.max(1, bar.center - 1), Math.min(ceiling, bar.center + 1)) : target();
+                    bar.nextTarget = ms + (gentle ? choose(850, 1700) : choose(220, 1050));
+                    bar.nextStep = ms + (gentle ? 0 : choose(0, 100));
                 }
                 if (bar.level === bar.to || ms < bar.nextStep) continue;
                 const diff = bar.to - bar.level;
-                bar.level += Math.sign(diff) * Math.min(Math.abs(diff), diff > 0 ? choose(2, 5) : choose(1, 3));
-                bar.nextStep = ms + (diff > 0 ? choose(55, 125) : choose(85, 175));
+                const step = gentle ? 1 : (diff > 0 ? choose(2, 5) : choose(1, 3));
+                bar.level += Math.sign(diff) * Math.min(Math.abs(diff), step);
+                bar.nextStep = ms + (gentle ? choose(560, 890) : (diff > 0 ? choose(55, 125) : choose(85, 175)));
             }
             paint();
         }
@@ -86,11 +92,6 @@
     function sync() {
         if (raf) cancelAnimationFrame(raf);
         raf = 0; last = 0;
-        if (control) {
-            control.hidden = forced.matches;
-            control.textContent = wantsMotion() ? '暂停电平' : '播放电平';
-            control.dataset.meterMotion = canRun() ? 'playing' : 'paused';
-        }
         paint();
         if (canRun()) raf = requestAnimationFrame(frame);
     }
@@ -98,17 +99,20 @@
         if (query.addEventListener) query.addEventListener('change', onChange);
         else query.addListener(onChange);
     }
-    control?.addEventListener('click', () => {
-        choice = !wantsMotion();
-        sync();
-    });
+
     listen(motion, () => {
-        // A newly enabled OS reduction wins; the page can still be started explicitly.
-        if (motion.matches && choice === true) choice = null;
+        // Use the current level as the resting point on a live preference change.
+        bars.forEach(bar => { bar.center = bar.level; });
+        layout();
         sync();
     });
     listen(forced, sync);
     document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([item]) => {
+        if (item.isIntersecting === isInView) return;
+        isInView = item.isIntersecting;
+        sync();
+    }).observe(canvas);
     if ('ResizeObserver' in window) new ResizeObserver(layout).observe(canvas);
     else window.addEventListener('resize', layout, { passive: true });
     layout(); sync();

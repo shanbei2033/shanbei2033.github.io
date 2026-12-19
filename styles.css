@@ -293,24 +293,3 @@ body { flex-direction: column; }
 .footer { position: relative; z-index: 1; flex: none; margin: 0; width: 100%;
     padding: 12px max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
     text-align: center; }
-
-/* The optional control stays beside the existing footer on wide screens. */
-.meter-motion {
-    position: absolute;
-    inset-block-start: 12px;
-    inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
-    min-height: 44px;
-    padding: 0 12px;
-    font: inherit;
-    font-size: 13px;
-    color: var(--color-muted);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    cursor: pointer;
-}
-.meter-motion:hover { color: var(--color-text); }
-@media (max-width: 480px) {
-    .meter-motion { position: static; display: block; margin: 0 auto 10px; }
-}
-@media print { .meter-motion { display: none; } }
