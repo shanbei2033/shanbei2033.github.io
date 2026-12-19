@@ -10,6 +10,11 @@
     const forced = window.matchMedia('(forced-colors: active)');
     let width = 0, height = 0, xp = 0, yp = 0, side = 0, bottom = 0, left = 0;
     let ceiling = 0, bars = [], raf = 0, ms = 0, last = 0, tick = 50;
+    const control = document.getElementById('meter-motion');
+    // The visitor's choice lasts only for this document, not for the OS or another tab.
+    let choice = null;
+    const wantsMotion = () => choice === null ? !motion.matches : choice;
+    const canRun = () => wantsMotion() && !document.hidden && !forced.matches;
     const choose = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
     const maxLevel = (n) => Math.min(n, ceiling);
     const still = (i) => 2 + ((i * 7919 ^ i * i * 163) >>> 0) % Math.max(1, ceiling - 2);
@@ -36,7 +41,7 @@
         ceiling = Math.max(3, Math.min(22, Math.round((height / yp) * .30)));
         tick = mobile ? 56 : 42;
         bars = Array.from({ length: count }, (_, i) => ({
-            level: motion.matches ? maxLevel(still(i)) : target(),
+            level: bars[i] ? maxLevel(bars[i].level) : (wantsMotion() ? target() : maxLevel(still(i))),
             to: target(),
             nextTarget: ms + choose(20, 830),
             nextStep: ms + choose(15, 160)
@@ -59,7 +64,7 @@
 
     function frame(now) {
         raf = 0;
-        if (document.hidden || motion.matches || forced.matches) return;
+        if (!canRun()) return;
         if (!last || now - last >= tick - 1) {
             if (last) ms += Math.min(now - last, 105);
             last = now;
@@ -81,15 +86,28 @@
     function sync() {
         if (raf) cancelAnimationFrame(raf);
         raf = 0; last = 0;
-        if (motion.matches) bars.forEach((bar, i) => { bar.level = maxLevel(still(i)); });
+        if (control) {
+            control.hidden = forced.matches;
+            control.textContent = wantsMotion() ? '暂停电平' : '播放电平';
+            control.dataset.meterMotion = canRun() ? 'playing' : 'paused';
+        }
         paint();
-        if (!document.hidden && !motion.matches && !forced.matches) raf = requestAnimationFrame(frame);
+        if (canRun()) raf = requestAnimationFrame(frame);
     }
-    function listen(query) {
-        if (query.addEventListener) query.addEventListener('change', sync);
-        else query.addListener(sync);
+    function listen(query, onChange) {
+        if (query.addEventListener) query.addEventListener('change', onChange);
+        else query.addListener(onChange);
     }
-    listen(motion); listen(forced);
+    control?.addEventListener('click', () => {
+        choice = !wantsMotion();
+        sync();
+    });
+    listen(motion, () => {
+        // A newly enabled OS reduction wins; the page can still be started explicitly.
+        if (motion.matches && choice === true) choice = null;
+        sync();
+    });
+    listen(forced, sync);
     document.addEventListener('visibilitychange', sync);
     if ('ResizeObserver' in window) new ResizeObserver(layout).observe(canvas);
     else window.addEventListener('resize', layout, { passive: true });
