@@ -283,7 +283,7 @@ a:active { color: var(--color-accent); }
     a { transition: none; }
 }
 
-/* Flat, bottom-anchored square stacks. Only page content takes input. */
+/* Independent charcoal meters. Only page content takes input. */
 .data-tide { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .profile { position: relative; z-index: 1; }
 @media (forced-colors: active), print { .data-tide { display: none; } }
@@ -293,26 +293,3 @@ body { flex-direction: column; }
 .footer { position: relative; z-index: 1; flex: none; margin: 0; width: 100%;
     padding: 12px max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
     text-align: center; }
-/* Keep native letterforms stationary. A distinct row of tiles steps across their ink. */
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    @media screen and (prefers-reduced-motion: no-preference) {
-        .identity h1 {
-            display: inline-block;
-            color: transparent;
-            background-color: var(--color-text);
-            background-image: url("milky-sparks.svg?v=flat-2");
-            background-repeat: repeat-x;
-            background-size: 6.3em .9em;
-            background-position: 0 60%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: title-tile-wave 3.65s steps(56, end) infinite;
-        }
-        @keyframes title-tile-wave {
-            to { background-position: -6.3em 60%; }
-        }
-    }
-}
-@media (forced-colors: active), print {
-    .identity h1 { animation: none; background: none; color: var(--color-text); }
-}
